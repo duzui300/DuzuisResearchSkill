@@ -69,12 +69,16 @@ These modules are part of the main skill and are executed **only when explicitly
 
 Trigger when the user invokes `prior-art-design-survey` or asks to benchmark a planned study against existing literature before committing to Beat 2.
 
-1. **Read primary sources in full**: Locate the closest recent papers (arXiv full text, not just abstracts) and their official open-source repositories.
-2. **Benchmark experimental standards**: Compare model scale, dataset size, rollout filtering (e.g., external LLM-judge gating), steering/control baselines, and downstream capability benchmarks.
+1. **Read primary sources in full**: Locate the closest recent papers (arXiv full text, appendices, not just abstracts) and their official open-source repositories.
+2. **Audit experimental design and implementation details**:
+   - **Data & elicitation**: Role/prompt generation templates, sample sizes, and rollout filtering criteria (e.g., external LLM-judge rubrics separating full vs. partial compliance).
+   - **Measurement & representation**: Exact hook site (e.g., post-MLP residual stream), layer selection/depth, token pooling window, standardization/centering, and vector definitions.
+   - **Intervention & controls**: Exact steering/capping formula, norm scaling, threshold calibration (e.g., percentile), layer span, random/orthogonal controls, and capability preservation benchmarks.
+   - **Evaluation rigor**: Judge model, label schema, human-annotation agreement, and failure/edge-case handling.
 3. **Partition claims ruthlessly**:
    - **Already Covered / Solved**: Stop claiming these as novel discoveries.
    - **Genuine Open Gaps**: Identify concrete mechanisms, failure modes, or regimes (e.g., circuit-level attribution, cross-lingual transfer, sub-axis decoupling) that prior art left untested or listed as limitations.
-4. **Adopt strong baselines**: Reuse or align directly with prior art's verified rubrics, extraction definitions, and open-source harnesses rather than building weaker ad-hoc proxies.
+4. **Adopt strong baselines and design patterns**: Reuse or adapt prior art's verified rubrics, extraction definitions, control designs, and open-source harnesses rather than building weaker ad-hoc proxies.
 
 ### Module B: `research-distiller`
 
