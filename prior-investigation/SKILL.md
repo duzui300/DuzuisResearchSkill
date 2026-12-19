@@ -6,7 +6,7 @@ description: Human-readable multi-track prior investigation and landscape survey
 
 Structured multi-track prior investigation workflow designed for **human reading and rapid mental-model building** on a new research or technical idea. Maps the concept landscape, core mechanisms, red-team confounders, and starter probes without getting bogged down in low-level implementation minutiae.
 
-- **Boundary vs. `prior-art-design-survey` (in `duzuis-research-workflow`)**: Use `prior-investigation` first to understand the broader field, reframe the question, spot deflationary confounders, and decide whether an idea is worth pursuing. Once you pick a concrete direction and need exact hook sites, extraction/capping math, judge rubrics, and reproduction gotchas before Beat 2, switch to `duzuis-research-workflow`'s `prior-art-design-survey`.
+- **Boundary vs. `prior-art-design-survey` (in `duzuis-research-workflow`)**: Use `prior-investigation` first to understand the broader field, reframe the question, spot deflationary confounders, and decide whether an idea is worth pursuing. Once you pick a concrete direction and want prior art to **directly guide and calibrate our own experimental design** (baselines, controls, key measurement/intervention choices, rubrics, and pitfalls to avoid before Beat 2), switch to `duzuis-research-workflow`'s `prior-art-design-survey`.
 
 ## When to Use
 
@@ -103,7 +103,7 @@ Track-by-track structured Markdown tables covering every verified primary source
 
 #### File 4: `03_experiment_protocol_and_probes.md` (Starter Experimental Protocol & Probes)
 
-Readable, actionable starter handbook for Beat 1 intuition probes (keeping low-level implementation audits for `prior-art-design-survey` once a direction is locked):
+Readable, actionable starter handbook for Beat 1 intuition probes (leaving prior-art-guided full experimental design to `prior-art-design-survey` once a direction is locked):
 
 1. **Solo-Hardware Stack and Engineering Pitfalls**: Concrete models, VRAM budget, libraries, and known traps (OOM, anisotropy, hidden API judges).
 2. **Controlled Conditions and Leakage-Proof Prompt Design**: Control/treatment table (`C1`, `C2`, `C3a`, `C3b`) with matched token distance or matched suffixes to prevent lexical leakage.
@@ -112,6 +112,6 @@ Readable, actionable starter handbook for Beat 1 intuition probes (keeping low-l
 
 ## Gotchas
 
-- Do not drown the reader in hyper-specific repo implementation minutiae (exact line numbers, tensor shape quirks, or full prompt appendices) during `prior-investigation`; keep it sharp and readable, and defer deep experimental-design audits to `duzuis-research-workflow`'s `prior-art-design-survey`.
+- Do not drown the reader in hyper-specific repo implementation minutiae (exact line numbers, tensor shape quirks, or full prompt appendices) during `prior-investigation`; keep it sharp and readable, and switch to `duzuis-research-workflow`'s `prior-art-design-survey` when you want closest prior art to directly guide your concrete experimental design.
 - Do not skip `Attack the Premise` or Red-Team Track `B` even when the user's observation feels obvious.
 - Never reuse a completed subagent via `send_message` across Phase 1 and Phase 2; dispatch fresh read-only subagents for gap-fill.

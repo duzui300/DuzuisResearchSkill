@@ -6,7 +6,7 @@ A modular, rigorous AI/ML and mechanistic interpretability research workflow ski
 
 High-velocity AI-assisted research fails in three predictable ways: moving so slowly on controls that creative intuition dies, moving so fast in exploration that framework bugs and confirmation bias look like discoveries, or scaling a study without checking whether prior art already solved the core claim.
 
-This repository separates **broad human-readable landscape framing** from **deep experimental execution and confirmation** across two companion skills:
+This repository separates **broad human-readable landscape framing** from **empirical execution and prior-art-guided experimental design** across two companion skills:
 
 1. **`prior-investigation` (`prior-investigation/SKILL.md`)**: Standalone multi-track prior investigation skill for quickly mapping a new idea for human reading, without getting bogged down in low-level implementation minutiae. Runs serial terminology alignment -> parallel orthogonal subagents (`A1..An` + Red Team `B` + Open-Source/Engineering `C`) -> optional 1-round gap-fill -> standardized **4-file research suite** (`00_README.md`, `01_<topic>_report.md`, `02_literature_evidence_matrix.md`, `03_experiment_protocol_and_probes.md`) with `[Verified]` / `[Inferred]` grading and a tabular `Research Coverage Receipt`.
 2. **`duzuis-research-workflow` (`SKILL.md`)**: Core two-beat empirical research meta-workflow plus two user-triggered modules:
@@ -16,7 +16,7 @@ This repository separates **broad human-readable landscape framing** from **deep
    - **Role-Separated Red-Teaming**: Run lightweight independent reviews at both pre-run design gates and milestone audits to break single-thread confirmation bias.
    - **Showroom + `lab/` Hygiene**: Keep code, configs, and logs in Git; separate clean top-level presentation from exploratory scratch work; ban hardcoded numbers in plotting scripts.
    - **Optional User-Triggered Modules**:
-     - `prior-art-design-survey`: Deep experimental-design and implementation-detail audit of the closest 2 to 5 primary papers and official repos (exact hook sites, vector/capping math, judge rubrics, control designs, and reproduction gotchas) before committing to Beat 2.
+     - `prior-art-design-survey`: Survey the closest 2 to 5 primary papers and official repos to directly guide and sharpen our own experimental design (choosing strong baselines, controls, measurement/intervention paradigms, evaluation rubrics, and avoiding known pitfalls) without getting bogged down in minutiae for their own sake.
      - `research-distiller`: Distill verified experiments, reproduction code, and conclusions into a clean Showroom + `lab/` repository.
 
 ## Repository Structure
@@ -40,5 +40,5 @@ As individual stages mature, they can be spun out into dedicated companion skill
 
 ## Usage
 
-- Import `SKILL.md` into Gemini Skills as `duzuis-research-workflow` when initializing a research project, designing experiments, auditing detailed prior-art methodology (`prior-art-design-survey`), or distilling results (`research-distiller`).
+- Import `SKILL.md` into Gemini Skills as `duzuis-research-workflow` when initializing a research project, designing experiments, using prior art to guide experimental design (`prior-art-design-survey`), or distilling results (`research-distiller`).
 - Import `prior-investigation/SKILL.md` into Gemini Skills as `prior-investigation` and invoke `prior-investigation` (or `/prior-investigation`) whenever you want a fast, readable, multi-track landscape survey and 4-file research suite on a new idea.
