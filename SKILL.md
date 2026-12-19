@@ -1,6 +1,6 @@
 ---
 name: duzuis-research-workflow
-description: Initialize and govern rigorous AI, ML, and mechanistic interpretability research projects using a two-beat exploration-to-confirmation workflow, instrument calibration, layered attribution elimination, raw-observation sanity checks, recurring independent red-team reviews, plus optional user-triggered prior-art design surveys and research distillation. Use when starting a new research project, initializing a research repo or experiment log, designing experiments, reviewing results, auditing prior art, distilling a repo into Showroom + lab/, or when the user invokes duzuis-research-workflow.
+description: Initialize and govern rigorous AI, ML, and mechanistic interpretability research projects using a two-beat exploration-to-confirmation workflow, instrument calibration, layered attribution elimination, raw-observation sanity checks, recurring independent red-team reviews, plus optional user-triggered prior-art design surveys and research distillation. Use when starting a new research project, initializing a research repo or experiment log, designing experiments, reviewing results, auditing prior art experimental details, distilling a repo into Showroom + lab/, or when the user invokes duzuis-research-workflow.
 ---
 # Duzuis Research Workflow
 
@@ -12,7 +12,8 @@ A reusable meta-workflow for initializing and running rigorous empirical AI/ML r
 - Designing a new experiment stage, intervention, probe, or evaluation benchmark.
 - Interpreting surprising metrics, unexpected curves, or strong preliminary results before promoting them to conclusions.
 - Organizing research repositories, experiment logs, and milestone reviews.
-- Manually triggered optional modules: surveying closest prior art (`prior-art-design-survey`) or distilling exploratory work into a clean showcase repo (`research-distiller`).
+- Manually triggered optional modules: auditing detailed experimental designs and implementation gotchas in closest prior art (`prior-art-design-survey`) or distilling exploratory work into a clean showcase repo (`research-distiller`).
+- For broad, human-readable landscape surveys and initial idea framing before locking onto a specific experimental design, use the standalone companion skill `prior-investigation` (`prior-investigation/SKILL.md`).
 
 ## Core Workflow
 
@@ -65,16 +66,16 @@ Break shared confirmation bias in long single-thread conversations by invoking i
 
 These modules are part of the main skill and are executed **only when explicitly triggered by the user** (do not force them onto quick exploratory turns):
 
-### Module A: `prior-art-design-survey`
+### Module A: `prior-art-design-survey` (Deep Experimental Design & Detail Audit)
 
-Trigger when the user invokes `prior-art-design-survey` or asks to benchmark a planned study against existing literature before committing to Beat 2.
+Trigger when the user invokes `prior-art-design-survey` or asks to audit **exact experimental designs, implementation choices, and methodological gotchas** from the closest prior art before committing to Beat 2. (Distinct from the standalone `prior-investigation` skill, which provides a broad, human-readable landscape survey of a new idea without diving into low-level implementation minutiae.)
 
-1. **Read primary sources in full**: Locate the closest recent papers (arXiv full text, appendices, not just abstracts) and their official open-source repositories.
+1. **Read primary sources and code in full**: Locate the 2 to 5 closest papers (arXiv full text, appendices, not just abstracts) and their official open-source repositories.
 2. **Audit experimental design and implementation details**:
-   - **Data & elicitation**: Role/prompt generation templates, sample sizes, and rollout filtering criteria (e.g., external LLM-judge rubrics separating full vs. partial compliance).
-   - **Measurement & representation**: Exact hook site (e.g., post-MLP residual stream), layer selection/depth, token pooling window, standardization/centering, and vector definitions.
+   - **Data & elicitation**: Exact prompt/role generation templates, sample sizes, filtering thresholds, and rollout compliance criteria (e.g., external LLM-judge rubrics separating full vs. partial compliance).
+   - **Measurement & representation**: Exact hook site (e.g., post-MLP vs. post-attention residual stream), layer selection/depth, token pooling window, centering/standardization, and vector extraction math.
    - **Intervention & controls**: Exact steering/capping formula, norm scaling, threshold calibration (e.g., percentile), layer span, random/orthogonal controls, and capability preservation benchmarks.
-   - **Evaluation rigor**: Judge model, label schema, human-annotation agreement, and failure/edge-case handling.
+   - **Evaluation & edge-case gotchas**: Judge model, label schema, human-annotation agreement, known reproduction pitfalls, and subtle implementation bugs or undocumented defaults in the official repo.
 3. **Partition claims ruthlessly**:
    - **Already Covered / Solved**: Stop claiming these as novel discoveries.
    - **Genuine Open Gaps**: Identify concrete mechanisms, failure modes, or regimes (e.g., circuit-level attribution, cross-lingual transfer, sub-axis decoupling) that prior art left untested or listed as limitations.
@@ -90,9 +91,13 @@ Trigger when the user invokes `research-distiller` or asks to distill a messy ex
    - **`lab/` (archive/workbench)**: Move exploratory probes, negative runs, and chronological logs into `lab/` (or `.gitignore` superseded pilot folders) so history is preserved without distracting readers.
 3. **Sync evidence tags**: Verify that every number and figure in the Showroom matches a saved artifact and carries accurate `[Verified]` vs. `[Exploratory]` status.
 
-## Planned Modular Sub-Skills
+## Companion Skills
 
-As individual stages mature, they may later be split into standalone companion skills:
+Standalone skills inside this repository that pair with `duzuis-research-workflow`:
+
+- `prior-investigation` (`prior-investigation/SKILL.md`): Human-readable multi-track landscape survey (4-file suite) for quickly mapping a new idea, mechanisms, red-team confounders, and starter probes before deciding whether to invest in a full project or deep `prior-art-design-survey`.
+
+Planned modular sub-skills as individual stages mature:
 
 - `instrument-calibration`: Model architecture, hook-order, and tokenizer audit scripts.
 - `red-team-review`: Multi-perspective blind reviewer templates (methodology, theory, code).
@@ -102,5 +107,5 @@ As individual stages mature, they may later be split into standalone companion s
 
 - Do not skip the raw-observation check when a summary metric looks clean; lexical contamination and syntax-slot mismatches frequently produce smooth, plausible-looking curves.
 - Do not promote `[Exploratory]` findings into summary figures, papers, or public posts before they pass at least one control rung on the attribution ladder.
-- Do not wait until the end of a multi-week project to check the closest prior art; run `prior-art-design-survey` as soon as a Beat 1 signal looks worth scaling.
+- Do not wait until the end of a multi-week project to check the closest prior art; run `prior-investigation` to map the broad landscape early, and run `prior-art-design-survey` for deep experimental details as soon as a Beat 1 signal looks worth scaling.
 - Do not clear all forward hooks indiscriminately on modern transformer libraries, as built-in output-recorder hooks may be registered on every layer.
