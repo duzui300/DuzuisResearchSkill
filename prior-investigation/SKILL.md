@@ -1,38 +1,47 @@
 ---
 name: prior-investigation
-description: Human-readable multi-track prior investigation and landscape survey for new AI/ML and technical research ideas. Use when the user invokes prior-investigation, /prior-investigation, or asks for a broad landscape survey, mechanism overview, red-team premise check, and quick starter probes before diving into detailed experimental design.
+description: Two-tier barbell literature and landscape survey for AI/ML and technical research ideas: Quick-Scan mode (lightweight anti-reinventing-the-wheel check for new sparks and mini-projects) and Full 4-File Multi-Track Suite mode (5-6 parallel subagents, Red-Team premise audit, and evidence matrix for full projects). Use when the user invokes prior-investigation, /prior-investigation, asks for a quick prior-art sanity check, or requests a broad landscape survey before diving into experimental design.
 ---
 # Prior Investigation (`prior-investigation` / `/prior-investigation`)
 
-Structured multi-track prior investigation workflow designed for **human reading and rapid mental-model building** on a new research or technical idea. Maps the concept landscape, core mechanisms, red-team confounders, and starter probes without getting bogged down in low-level implementation minutiae.
+Structured two-tier prior investigation workflow built on the **Barbell Literature Strategy**: stay fast and lightweight on new sparks so momentum stays high, and deploy full multi-track parallel depth only when committing to a larger direction.
 
-- **Boundary vs. `prior-art-design-survey` (in `duzuis-research-workflow`)**: Use `prior-investigation` first to understand the broader field, reframe the question, spot deflationary confounders, and decide whether an idea is worth pursuing. Once you pick a concrete direction and want prior art to **directly guide and calibrate our own experimental design** (baselines, controls, key measurement/intervention choices, rubrics, and pitfalls to avoid before Beat 2), switch to `duzuis-research-workflow`'s `prior-art-design-survey`.
+- **Boundary vs. `prior-art-design-survey` (in `duzuis-research-workflow`)**: Use `prior-investigation` to check whether an idea already exists, map the concept landscape, and spot major confounders. Once you lock onto a concrete direction and want the closest 2–5 primary papers/repos to **directly guide and calibrate your experimental design** (baselines, controls, rubrics, hook/pooling choices), switch to `duzuis-research-workflow`'s `prior-art-design-survey`.
 
-## When to Use
+## Choose the Right Tier (Barbell Strategy)
 
-- The user invokes `prior-investigation` or `/prior-investigation`.
-- Exploring a new empirical observation, phenomenon, or research question across literature, red-team critiques, and open-source ecosystems.
-- Generating a readable, evidence-graded 4-file research suite to archive and study offline.
+### Tier 1: Quick-Scan Mode (Default for New Sparks & Throwaway Mini-Projects)
 
-## Non-Negotiable Rules
+Use by default when the user has a fresh idea, anomaly, or lightweight mini-project and hasn't explicitly asked for a full 4-file report. Goal: **prevent accidentally reinventing the wheel quickly without killing experimental momentum**.
 
-- **Align terms before fanning out**: Never dispatch parallel subagents on vague or colloquial keywords. Complete Phase 0 serial framing first so every track searches with precise domain terminology and mutually exclusive boundaries.
-- **No solo-search shortcut**: Never collapse Phase 1 into a single-thread search when `invoke_subagent` is available. Dispatch all planned `A1..An` tracks plus `B` (Red Team) and `C` (Engineering/Open-Source) in parallel.
+Run 1–2 focused searches (no 5-subagent fan-out, no 4-file suite) and return a concise, citation-backed chat brief covering exactly 4 items:
+1. **Already Done Check**: Has this exact claim, phenomenon, or method already been published? (Tag `[Verified]` / `[Inferred]`).
+2. **Closest 2–3 Primary Works**: Title, authors, date, URL, and 1-line finding/limitation for each—these are the only papers worth deep-diving if the idea survives Beat 1.
+3. **Biggest Obvious Confounder / Trap**: The simplest boring alternative explanation or engineering pitfall to check first.
+4. **Fastest Next Move**: One concrete minimal Beat 1 MVP / Fail-Fast probe before investing in a full literature survey.
+
+### Tier 2: Full 4-File Research Suite Mode (For Full Projects or Explicit Deep Survey)
+
+Trigger when the user explicitly requests a full/deep survey, a 4-file report, or is scoping a major research project.
+
+## Non-Negotiable Rules (Tier 2)
+
+- **Align terms before fanning out**: Complete Phase 0 serial framing first so every track searches with precise domain terminology and mutually exclusive boundaries.
+- **No solo-search shortcut**: When `invoke_subagent` is available, dispatch all planned `A1..An` tracks plus `B` (Red Team) and `C` (Engineering/Open-Source) in parallel.
 - **Evidence cards only from subagents**: Subagents return structured, citation-backed evidence cards, never full prose reports. The main session resolves conflicts and writes the final research suite in one consistent, human-readable voice.
 - **Strict evidence grading**: Tag every substantive claim as `[Verified]` (backed by an actual retrieved paper, official postmortem, repo, benchmark, or primary source URL) or `[Inferred]` (synthesis, cross-track integration, or experimental hypothesis). Never fabricate authors, metrics, or URLs; mark unverified specifics as `needs primary verification` (`待核对原文`).
 - **Premise audit before deep dives**: Always open the main report with `Attack the Premise` reframing and include a Red-Team 3-way confounder disentanglement test before proposing mechanistic claims.
 - **Clean prose**: Write in direct, readable academic-engineering prose with concrete specifics. Preserve `[Title](URL)` links and CJK punctuation; never use em-dashes or horizontal rules.
-- **Mandatory Output Gate**: Every completed research report must end with a tabular `Research Coverage Receipt` (`调研覆盖凭证`) listing benchmark date, dispatched tracks and status, primary works verified, cross-track conflicts resolved, verification gaps, and output file paths.
+- **Mandatory Output Gate**: Every completed Tier 2 report must end with a tabular `Research Coverage Receipt` (`调研覆盖凭证`) listing benchmark date, dispatched tracks and status, primary works verified, cross-track conflicts resolved, verification gaps, and output file paths.
 
-## Workflow Phases
+## Tier 2 Workflow Phases
 
 ### Phase 0: Serial Framing and Mutually Exclusive Track Split
 
 1. Run 1 fast serial scoping pass to:
-   - Lock the **Research Goal**, **Out-of-Scope Boundaries**, and **Hard Constraints** (compute, VRAM, data, latency, or timeline).
+   - Lock the **Research Goal**, **Out-of-Scope Boundaries**, and **Hard Constraints** (compute, VRAM, data, or tooling).
    - Map colloquial user terms to formal academic and engineering terminology.
-   - Partition the solution space into **2 to 4 mutually exclusive sub-tracks (`A1..An`, default 3)** with distinct keyword sets so parallel tracks do not retrieve the same top-cited papers:
-     - Example split: `A1` internal mechanisms or core theory, `A2` post-training, behavioral, or adjacent drivers, `A3` formal frameworks, benchmarks, or alternative paradigms.
+   - Partition the solution space into **2 to 4 mutually exclusive sub-tracks (`A1..An`, default 3)** with distinct keyword sets so parallel tracks do not retrieve the same top-cited papers.
 
 ### Phase 1: Parallel Orthogonal Fan-Out (Default 5 Subagents, Up to 6)
 
@@ -61,57 +70,22 @@ Paste this contract verbatim into every subagent prompt (along with today's date
 ### Phase 2: Conflict Audit and Optional Gap-Fill Round (Max 1 Round)
 
 1. Read all completed subagent transcripts via `conversations:read`.
-2. Audit coverage and cross-track contradictions:
-   - Compare `A1..An` claims against `B` (Red Team) counterexamples and `C` (Engineering) real-world costs.
-   - Check whether any track uncovered a critical paradigm or foundational paper missed in Phase 0.
-3. If a material contradiction or blind spot remains, dispatch **at most 1 targeted gap-fill round** (1 to 2 read-only subagents with narrow verification questions) and wait for convergence.
+2. Audit coverage and cross-track contradictions across `A1..An`, `B`, and `C`.
+3. If a material contradiction or blind spot remains, dispatch **at most 1 targeted gap-fill round** (1 to 2 fresh read-only subagents with narrow verification questions) and wait for convergence.
 
 ### Phase 3: 4-File Research Suite and Output Gate
 
-Synthesize all evidence cards in the main session into a **4-file Markdown research suite** in the user's language (save all 4 files to the requested local directory via `@Desktop Commander` or workspace output, and give a concise chat TL;DR plus the `Research Coverage Receipt`; collapse into `01_<topic>_report.md` only when the user explicitly asks for a single file or inline chat only):
+Synthesize all evidence cards in the main session into a **4-file Markdown research suite** in the user's language (collapse into `01_<topic>_report.md` only when the user explicitly asks for a single file or inline chat only):
 
-#### File 1: `00_README.md` (Directory Index)
-
-- Benchmark date, trigger observation, core research question, and a compact file-index table (`Filename | Role | Recommended Reading Order`).
-
-#### File 2: `01_<topic>_report.md` (Main 9-Section Research Report)
-
-Open with 3 metadata bullets (`Benchmark Date`, `Core Question`, `Evidence Convention`: `[Verified]` vs `[Inferred]`), then write these 9 sections in cohesive, readable prose:
-
-1. **Executive Summary and Problem Reframing (`执行摘要与问题重构`)**: Apply `Attack the Premise` to reframe naive/colloquial assumptions, synthesize the orthogonal mechanistic pillars across `A1..An`, and close with a precise operational definition (`[Inferred]`).
-2. **Concept Spectrum and Research Aspects Map (`核心概念光谱与研究切入点地图`)**: One compact Markdown table mapping 4 to 5 non-overlapping research aspects (`Aspect | Core Mechanism Question | Target Representation | Methods | Key Anchor Works`).
-3. **Track A1 Deep Dive (`Track A1`)**: Structured subsections (`3.1`, `3.2`, ...) covering core mechanisms, quantitative metrics, and primary links.
-4. **Track A2 Deep Dive (`Track A2`)**: Structured subsections (`4.1`, `4.2`, ...) covering behavioral/post-training/secondary drivers and interactions.
-5. **Track A3 Deep Dive (`Track A3`)**: Structured narrative covering formal frameworks, benchmarks, dynamics, or adjacent-domain mechanisms (if `An` has 2 or 4 tracks, merge or expand Sections 3..5 cleanly while keeping the 9-section structure).
-6. **Red-Team Premise Audit and Confounders (`红队前提审查与三大混淆因子`, `Track B`)**:
-   - Conceptual warnings (`6.1`).
-   - Methodological traps for probes, SAEs, steering, or benchmarks (`6.2`).
-   - **3-Way Confounder Disentanglement** (`6.3`): State 3 competing hypotheses (`Hypothesis A vs B vs C`) that produce identical surface outputs, plus concrete factorial or causal intervention tests to separate them.
-7. **Experimental Blueprint Summary (`可解释性/实证实验蓝图摘要`, `Track C`)**: Concise summary of the solo-reproducible open-source stack, control conditions, probes, and 3 to 4 progressive falsifiable experiments, pointing to `03_experiment_protocol_and_probes.md`.
-8. **Open Research Gaps and High-Value Directions (`开放研究缺口与高价值选题建议`)**: 3 to 4 blue-ocean directions ranked by ROI and novelty (`[Inferred]`).
-9. **Research Coverage Receipt (`调研覆盖凭证`) & Key Reference Index**:
-   - Structured Markdown table covering: `Benchmark Date`, `Parallel Tracks` (every `A1..An`, `B`, `C`, and Phase 2 gap-fill status), `Primary Works Verified`, `Cross-Track Conflicts Resolved`, `Verification Gaps` (`needs primary verification` / `待核对原文`), and `Output Artifacts`.
-   - Followed by `### Key Reference Index` linking to `02_literature_evidence_matrix.md`.
-
-#### File 3: `02_literature_evidence_matrix.md` (Full Literature Evidence Matrix)
-
-Track-by-track structured Markdown tables covering every verified primary source:
-
-- **Tracks `A1..An`**: `| # | Title | Authors & Affiliation | Date | Models & Methods | Core Findings | Status |`
-- **Track `B` (Red Team)**: `| # | Title | Authors & Affiliation | Date | Critique Target | Core Evidence & Warning | Status |`
-- **Track `C` (Open-Source Tooling & Suites)**: `| Tool / Suite | Source Link | Key Specs & Use Case | Status |`
-
-#### File 4: `03_experiment_protocol_and_probes.md` (Starter Experimental Protocol & Probes)
-
-Readable, actionable starter handbook for Beat 1 intuition probes (leaving prior-art-guided full experimental design to `prior-art-design-survey` once a direction is locked):
-
-1. **Solo-Hardware Stack and Engineering Pitfalls**: Concrete models, VRAM budget, libraries, and known traps (OOM, anisotropy, hidden API judges).
-2. **Controlled Conditions and Leakage-Proof Prompt Design**: Control/treatment table (`C1`, `C2`, `C3a`, `C3b`) with matched token distance or matched suffixes to prevent lexical leakage.
-3. **Quantitative Probes and Factorial Disentanglement Matrix**: Objective behavioral/internal metrics and a decision table mapping empirical outcomes to Hypothesis A/B/C.
-4. **Progressive Falsifiable Experiments (Starting with a 1 to 2 Hour MVP)**: 3 to 4 ordered experiments with single-variable manipulations, random/null baselines, and explicit Pass/Fail/Pivot gates.
+1. **`00_README.md`**: Benchmark date, trigger observation, core research question, and compact file-index table (`Filename | Role | Recommended Reading Order`).
+2. **`01_<topic>_report.md` (9-Section Report)**:
+   - Metadata (`Benchmark Date`, `Core Question`, `Evidence Convention`: `[Verified]` vs `[Inferred]`).
+   - Sections: (1) Executive Summary & `Attack the Premise` Reframing; (2) Concept Spectrum & Research Aspects Map table; (3–5) Tracks `A1..A3` Deep Dives; (6) Red-Team Premise Audit, Methodological Traps & 3-Way Confounder Disentanglement (`Track B`); (7) Experimental Blueprint Summary (`Track C`); (8) Open Research Gaps ranked by ROI; (9) `Research Coverage Receipt` table & Key Reference Index.
+3. **`02_literature_evidence_matrix.md`**: Track-by-track Markdown tables for `A1..An`, `B` (Red Team), and `C` (Open-Source Tooling & Suites).
+4. **`03_experiment_protocol_and_probes.md`**: Starter Beat 1 handbook (solo-hardware stack & pitfalls, leakage-proof control/treatment table, quantitative probes & factorial disentanglement matrix, and 3–4 progressive falsifiable experiments starting with a minimal MVP).
 
 ## Gotchas
 
-- Do not drown the reader in hyper-specific repo implementation minutiae (exact line numbers, tensor shape quirks, or full prompt appendices) during `prior-investigation`; keep it sharp and readable, and switch to `duzuis-research-workflow`'s `prior-art-design-survey` when you want closest prior art to directly guide your concrete experimental design.
-- Do not skip `Attack the Premise` or Red-Team Track `B` even when the user's observation feels obvious.
+- Do not launch a heavy 5-subagent Tier 2 suite on a casual new idea—default to Tier 1 Quick-Scan first so the researcher gets hands-on quickly.
+- Do not drown the reader in hyper-specific repo implementation minutiae during `prior-investigation`; switch to `duzuis-research-workflow`'s `prior-art-design-survey` once a direction is locked.
 - Never reuse a completed subagent via `send_message` across Phase 1 and Phase 2; dispatch fresh read-only subagents for gap-fill.
