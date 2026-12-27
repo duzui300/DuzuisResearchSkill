@@ -6,11 +6,12 @@ A modular, rigorous AI/ML and mechanistic interpretability research workflow ski
 
 High-velocity AI-assisted research fails in four predictable ways: moving so slowly on controls that creative intuition dies, moving so fast in exploration that framework bugs and confirmation bias look like discoveries, scaling a study without checking whether prior art already solved the core claim, or letting an autonomous agent run away and hijack the researcher's understanding loop.
 
-This repository separates **barbell literature scoping**, **empirical rigor**, and **human-in-the-loop comprehension** across three companion skills:
+This repository separates **compositional investigation**, **empirical rigor**, and **human-in-the-loop comprehension** across three companion skills:
 
-1. **`prior-investigation` (`prior-investigation/SKILL.md`)**: Two-tier barbell literature and landscape survey skill:
-   - **Tier 1 (Quick-Scan Mode)**: Default lightweight anti-reinventing-the-wheel check for new sparks and throwaway mini-projects (closest 2–3 works, biggest obvious trap, fastest Beat 1 probe).
-   - **Tier 2 (Full 4-File Suite)**: Serial terminology alignment -> parallel orthogonal subagents (`A1..An` + Red Team `B` + Open-Source/Engineering `C`) -> optional 1-round gap-fill -> standardized **4-file research suite** (`00_README.md`, `01_<topic>_report.md`, `02_literature_evidence_matrix.md`, `03_experiment_protocol_and_probes.md`) with `[Verified]` / `[Inferred]` grading and a tabular `Research Coverage Receipt`.
+1. **`prior-investigation` (`prior-investigation/SKILL.md`)**: Compositional, modular investigation engine built on **one invariant evidence core** (Phase 0 term/constraint framing, `[Verified]`/`[Inferred]` grading, domain reality check, Evidence-Card subagent contract, Coverage Receipt), **three closed orthogonal axes** (`Depth` x `Lenses` x `Deliverable`), and **five named presets across three scenario profiles**:
+   - **Learn (`learn`)**: Structured domain onboarding (mental model, misconceptions/fads to avoid, barbell curated 2–3 primary resources, starter path; zero academic matrices).
+   - **Build (`build`)**: Engineering and DIY builds (viable recipes/repos comparison, hardware/VRAM reality, repro traps checklist, minimal runnable MVP path).
+   - **Research (`quick-scan`, `landscape`, `project-launch`)**: Scales smoothly from lightweight anti-reinventing-the-wheel checks to broad field reading (`README + report + matrix`) to full 4-file project kick-offs (`+ protocol`), with one-line composition/overrides (e.g., `learn + build`, `quick-scan + C`, `landscape + protocol`, `focused [B]`).
 2. **`duzuis-research-workflow` (`SKILL.md`)**: Core empirical research meta-workflow plus two user-triggered modules:
    - **Lightweight Start & 3-Tier Goals**: Start minimal (`lab/` + `EXPERIMENT_LOG.md`), anchor with `Goal / Sub-goal / Objective`, track Highlights and informal pre-registration, and defer heavy `Showroom` packaging until Beat 2 stabilization or distillation.
    - **Instrument Calibration**: Verify model internals, normalization, tokenizer splits, and hook ordering before trusting measurements.
@@ -28,7 +29,7 @@ This repository separates **barbell literature scoping**, **empirical rigor**, a
 DuzuisResearchSkill/
 ├── SKILL.md                        # Core research workflow skill (duzuis-research-workflow)
 ├── prior-investigation/
-│   └── SKILL.md                    # Two-tier barbell literature survey skill (prior-investigation)
+│   └── SKILL.md                    # Compositional investigation engine (learn / build / research)
 ├── research-copilot/
 │   └── SKILL.md                    # Fluid comprehension-first copilot skill (research-copilot)
 ├── README.md                       # Overview and roadmap
@@ -46,5 +47,5 @@ As individual stages mature, they can be spun out into dedicated companion skill
 ## Usage
 
 - Import `SKILL.md` into Gemini Skills as `duzuis-research-workflow` when starting a research project, designing experiments, using prior art to guide experimental design (`prior-art-design-survey`), or distilling results (`research-distiller`).
-- Import `prior-investigation/SKILL.md` into Gemini Skills as `prior-investigation` and invoke `prior-investigation` (or `/prior-investigation`) for either a Quick-Scan sanity check or a full 4-file multi-track landscape survey.
+- Import `prior-investigation/SKILL.md` into Gemini Skills as `prior-investigation` and invoke `prior-investigation` (or `/prior-investigation`) with any preset (`learn`, `build`, `quick-scan`, `landscape`, `project-launch`) or combination (e.g., `learn + build`, `quick-scan + C`, `focused [B]`).
 - Import `research-copilot/SKILL.md` into Gemini Skills as `research-copilot` and invoke `research-copilot` (or "copilot mode") for step-by-step research discussion, commented modular code delivery, and independent agent code audits.
