@@ -8,10 +8,13 @@ High-velocity AI-assisted research fails in four predictable ways: moving so slo
 
 This repository separates **compositional investigation**, **empirical rigor**, and **human-in-the-loop comprehension** across three companion skills:
 
-1. **`prior-investigation` (`prior-investigation/SKILL.md` + `references/`)**: Compositional, modular investigation engine built on **one invariant evidence core** (Phase 0 term/constraint framing, `[Verified]`/`[Inferred]` grading, domain reality check, Evidence-Card subagent contract, Coverage Receipt), **three closed orthogonal axes** (`Depth` x `Lenses` x `Deliverable`), **five named presets across three scenario profiles**, and **pluggable report templates** under `prior-investigation/references/`:
-   - **Learn (`learn` -> `references/template-learn.md`)**: Structured domain onboarding (mental model, misconceptions/fads to avoid, barbell curated 2–3 primary resources, starter path; zero academic matrices).
-   - **Build (`build` -> `references/template-build.md`)**: Engineering and DIY builds (viable recipes/repos comparison, hardware/VRAM reality, repro traps checklist, minimal runnable MVP path).
-   - **Research (`quick-scan`, `landscape`, `project-launch` -> `references/template-research-suite.md`)**: Scales smoothly from lightweight anti-reinventing-the-wheel checks to broad field reading (`README + report + matrix`) to full 4-file project kick-offs (`+ protocol`), with one-line composition/overrides (e.g., `learn + build`, `quick-scan + C`, `landscape + protocol`, `focused [B]`).
+1. **`prior-investigation` (`prior-investigation/SKILL.md` + `references/`)**: Compositional investigation engine where **scenario profiles** (`learn`, `build`, `research`: `quick-scan`, `landscape`, `project-launch`) live in `SKILL.md` alongside one invariant evidence core and three closed orthogonal axes (`Depth` x `Lenses` x `Reports`), composing **6 standalone report-type templates** stored under `prior-investigation/references/`:
+   - `report-learning-map.md`: Core mental model, misconceptions/fads, barbell 2–3 primary resources, starter check.
+   - `report-engineering-playbook.md`: Recommended stack, options comparison matrix, hardware/VRAM & repro traps, minimal runnable MVP recipe.
+   - `report-index.md` (`00_README.md`): Directory index and reading-order table for multi-file suites.
+   - `report-deep-dive.md` (`01_<topic>_report.md`): Full 9-section synthesis report (`Attack the Premise`, concept map, Tracks `A1..A3`, Red-Team 3-way confounder disentanglement, blueprint/OSS summary, ranked open gaps, `Research Coverage Receipt`).
+   - `report-evidence-matrix.md` (`02_literature_evidence_matrix.md`): Track-by-track primary source and OSS tooling tables (`A1..An`, `B`, `C`).
+   - `report-experiment-protocol.md` (`03_experiment_protocol_and_probes.md`): Solo-hardware stack, leakage-proof controls, factorial disentanglement matrix, and Beat 1 MVP experiments.
 2. **`duzuis-research-workflow` (`SKILL.md`)**: Core empirical research meta-workflow plus two user-triggered modules:
    - **Lightweight Start & 3-Tier Goals**: Start minimal (`lab/` + `EXPERIMENT_LOG.md`), anchor with `Goal / Sub-goal / Objective`, track Highlights and informal pre-registration, and defer heavy `Showroom` packaging until Beat 2 stabilization or distillation.
    - **Instrument Calibration**: Verify model internals, normalization, tokenizer splits, and hook ordering before trusting measurements.
@@ -29,11 +32,14 @@ This repository separates **compositional investigation**, **empirical rigor**, 
 DuzuisResearchSkill/
 ├── SKILL.md                                        # Core research workflow skill (duzuis-research-workflow)
 ├── prior-investigation/
-│   ├── SKILL.md                                    # Compositional investigation engine router (learn / build / research)
+│   ├── SKILL.md                                    # Profiles & compositional engine (learn / build / research)
 │   └── references/
-│       ├── template-learn.md                       # Learn profile report template
-│       ├── template-build.md                       # Build / DIY engineering report template
-│       └── template-research-suite.md              # Exact 4-file research suite schemas
+│       ├── report-learning-map.md                  # Concept mental model & study guide
+│       ├── report-engineering-playbook.md          # Stack comparison, VRAM/repro traps & MVP recipe
+│       ├── report-index.md                         # 00_README.md suite index
+│       ├── report-deep-dive.md                     # 01_<topic>_report.md 9-section research report
+│       ├── report-evidence-matrix.md               # 02_literature_evidence_matrix.md track tables
+│       └── report-experiment-protocol.md           # 03_experiment_protocol_and_probes.md Beat 1 handbook
 ├── research-copilot/
 │   └── SKILL.md                                    # Fluid comprehension-first copilot skill (research-copilot)
 ├── README.md                                       # Overview and roadmap
@@ -51,5 +57,5 @@ As individual stages mature, they can be spun out into dedicated companion skill
 ## Usage
 
 - Import `SKILL.md` into Gemini Skills as `duzuis-research-workflow` when starting a research project, designing experiments, using prior art to guide experimental design (`prior-art-design-survey`), or distilling results (`research-distiller`).
-- Import `prior-investigation/` into Gemini Skills as `prior-investigation` and invoke `prior-investigation` (or `/prior-investigation`) with any preset (`learn`, `build`, `quick-scan`, `landscape`, `project-launch`) or combination (e.g., `learn + build`, `quick-scan + C`, `focused [B]`).
+- Import `prior-investigation/` into Gemini Skills as `prior-investigation` and invoke `prior-investigation` (or `/prior-investigation`) with any profile/preset (`learn`, `build`, `quick-scan`, `landscape`, `project-launch`) or custom report combination (e.g., `learn + build`, `build + protocol`, `landscape + playbook`, `focused [B]`).
 - Import `research-copilot/SKILL.md` into Gemini Skills as `research-copilot` and invoke `research-copilot` (or "copilot mode") for step-by-step research discussion, commented modular code delivery, and independent agent code audits.
